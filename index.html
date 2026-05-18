@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html class="dark" lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>La Tapería del Boca Chueca — Santiago, Chile</title>
+<meta name="description" content="Pide tu jarra y las tapas van incluidas. Bar de tapas chileno-español en Santiago."/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Montserrat:wght@100..900&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "on-surface-variant": "#d5c3bf",
+          "surface-container-low": "#1c1b1b",
+          "surface-container-high": "#2a2a2a",
+          "secondary": "#ffb4aa",
+          "on-secondary": "#670406",
+          "on-surface": "#e5e2e1",
+          "background": "#131313",
+          "tertiary": "#eac349",
+          "outline-variant": "#504441",
+          "outline": "#9d8d8a",
+          "inverse-surface": "#e5e2e1",
+          "surface-container": "#201f1f",
+          "secondary-container": "#8e241e",
+          "surface-container-highest": "#353534",
+          "primary-container": "#2b110b",
+          "tertiary-container": "#cca830",
+          "surface-dim": "#131313",
+          "surface": "#131313",
+          "surface-container-lowest": "#0e0e0e",
+          "on-primary": "#472821",
+          "inverse-on-surface": "#313030",
+          "surface-tint": "#ecbbb0",
+          "primary": "#ecbbb0"
+        },
+        fontFamily: {
+          "headline-md": ["Playfair Display"],
+          "body-lg": ["Montserrat"],
+          "headline-lg-mobile": ["Playfair Display"],
+          "headline-lg": ["Playfair Display"],
+          "label-md": ["Montserrat"],
+          "display-lg": ["Playfair Display"],
+          "body-md": ["Montserrat"]
+        },
+        fontSize: {
+          "headline-md": ["22px", {lineHeight: "1.3", fontWeight: "700"}],
+          "body-lg": ["18px", {lineHeight: "1.6", fontWeight: "400"}],
+          "headline-lg-mobile": ["28px", {lineHeight: "1.2", fontWeight: "700"}],
+          "headline-lg": ["32px", {lineHeight: "1.2", fontWeight: "700"}],
+          "label-md": ["14px", {lineHeight: "1.2", letterSpacing: "0.05em", fontWeight: "700"}],
+          "display-lg": ["44px", {lineHeight: "1.1", letterSpacing: "-0.02em", fontWeight: "900"}],
+          "body-md": ["16px", {lineHeight: "1.5", fontWeight: "400"}]
+        },
+        spacing: {
+          "stack-sm": "12px",
+          "gutter": "16px",
+          "stack-md": "24px",
+          "margin-desktop": "64px",
+          "stack-lg": "48px",
+          "margin-mobile": "20px",
+          "base": "8px"
+        }
+      }
+    }
+  }
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { min-height: 100dvh; }
+
+  .block-shadow-red { box-shadow: 4px 4px 0 0 #8e241e; }
+  .block-shadow-red:active { box-shadow: 2px 2px 0 0 #8e241e; transform: translate(2px,2px); }
+  .block-shadow-gold { box-shadow: 4px 4px 0 0 #eac349; }
+  .block-shadow-black { box-shadow: 4px 4px 0 0 #000; }
+
+  .dot-leader {
+    border-bottom: 2px dotted #eac349;
+    flex-grow: 1;
+    margin: 0 8px;
+    margin-bottom: 5px;
+  }
+
+  /* Grain texture CSS puro */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 100;
+    opacity: 0.025;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 150px;
+  }
+
+  /* Chips */
+  .chip { display: inline-block; font-size: 11px; padding: 2px 8px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; }
+  .chip-veggie { background: #14321a; color: #86efac; }
+  .chip-spicy  { background: #8e241e; color: #ffa499; }
+  .chip-fav    { background: #eac349; color: #3c2f00; }
+  .chip-gratis { background: #1a3a1a; color: #4ade80; border: 1px solid #4ade80; }
+
+  /* Card imagen */
+  .card-img { width: 100%; height: 220px; object-fit: cover; display: block; }
+  .card-img-lg { width: 100%; height: 280px; object-fit: cover; display: block; }
+
+  /* Banner gratis */
+  .banner-gratis {
+    background: linear-gradient(135deg, #1a3a1a 0%, #14321a 100%);
+    border: 2px solid #4ade80;
+  }
+
+  /* Precio tachado */
+  .precio-tachado { text-decoration: line-through; opacity: 0.5; }
+
+  /* Hover card */
+  .menu-card { transition: transform 0.15s; }
+  .menu-card:hover { transform: translateY(-2px); }
+
+  /* WhatsApp */
+  .btn-wa { background: #25D366; color: #fff; }
+  .btn-wa:active { opacity: 0.85; transform: scale(0.98); }
+</style>
+</head>
+<body class="bg-background text-on-surface">
+
+<!-- ===== TOP NAV ===== -->
+<header class="flex justify-between items-center px-margin-mobile h-16 w-full z-50 bg-background/95 backdrop-blur-md fixed top-0 border-b-2 border-outline-variant">
+  <button onclick="toggleMenu()" class="active:scale-95 duration-100 min-w-[44px] flex items-center justify-center" aria-label="Menú">
+    <span class="material-symbols-outlined text-primary">menu</span>
+  </button>
+  <a href="#top" class="font-headline-md text-headline-md text-primary italic font-black uppercase tracking-tighter">BOCA CHUECA</a>
+  <a href="#reservas" class="min-w-[44px] flex items-center justify-center active:scale-95 duration-100" aria-label="Reservar">
+    <span class="material-symbols-outlined text-primary">book_online</span>
+  </a>
+</header>
+
+<!-- ===== DRAWER ===== -->
+<div id="drawer" class="fixed inset-0 z-40 hidden">
+  <div onclick="toggleMenu()" class="absolute inset-0 bg-black/70 backdrop-blur-sm"></div>
+  <nav class="absolute left-0 top-0 h-full w-72 bg-surface-container-low border-r-2 border-outline-variant p-8 flex flex-col gap-8">
+    <h2 class="font-headline-md text-primary italic font-black uppercase mt-16">La Tapería del<br/>Boca Chueca</h2>
+    <ul class="space-y-6">
+      <li><a onclick="toggleMenu()" href="#concepto" class="font-label-md text-label-md text-on-surface hover:text-tertiary uppercase tracking-widest transition-colors">El Concepto</a></li>
+      <li><a onclick="toggleMenu()" href="#jarras" class="font-label-md text-label-md text-on-surface hover:text-tertiary uppercase tracking-widest transition-colors">Jarras + Tapas</a></li>
+      <li><a onclick="toggleMenu()" href="#tapas" class="font-label-md text-label-md text-on-surface hover:text-tertiary uppercase tracking-widest transition-colors">Tapas del día</a></li>
+      <li><a onclick="toggleMenu()" href="#tablas" class="font-label-md text-label-md text-on-surface hover:text-tertiary uppercase tracking-widest transition-colors">Tablas para picar</a></li>
+      <li><a onclick="toggleMenu()" href="#platos" class="font-label-md text-label-md text-on-surface hover:text-tertiary uppercase tracking-widest transition-colors">Platos</a></li>
+      <li><a onclick="toggleMenu()" href="#legendario" class="font-label-md text-label-md text-secondary hover:text-tertiary uppercase tracking-widest transition-colors">Menu Legendario</a></li>
+      <li><a onclick="toggleMenu()" href="#tomar" class="font-label-md text-label-md text-on-surface hover:text-tertiary uppercase tracking-widest transition-colors">Para tomar</a></li>
+      <li><a onclick="toggleMenu()" href="#reservas" class="font-label-md text-label-md text-on-surface hover:text-tertiary uppercase tracking-widest transition-colors">Reservas</a></li>
+    </ul>
+    <div class="mt-auto space-y-2">
+      <p class="font-body-md text-label-md text-on-surface-variant">Barrio Italia, Santiago</p>
+      <p class="font-body-md text-label-md text-on-surface-variant">Mar–Dom · 18:00–00:00</p>
+      <a href="https://instagram.com/labocachueca" target="_blank" class="font-label-md text-label-md text-primary hover:text-tertiary transition-colors block">@labocachueca</a>
+    </div>
+  </nav>
+</div>
+
+<main id="top" class="pt-16 pb-24">
+
+  <!-- ===== HERO ===== -->
+  <section class="relative h-screen flex flex-col justify-end p-margin-mobile overflow-hidden">
+    <div class="absolute inset-0 z-0">
+      <img
+        class="w-full h-full object-cover"
+        src="img/jarra-hero.jpg"
+        alt="Jarra de cerveza fría en el bar"
+        style="filter: brightness(0.35);"
+      />
+      <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent"></div>
+    </div>
+    <div class="relative z-10 space-y-4 pb-stack-lg">
+      <span class="font-label-md text-label-md text-tertiary uppercase tracking-widest">Santiago, Chile</span>
+      <h1 class="font-display-lg text-display-lg text-on-surface uppercase italic leading-tight">
+        LA TAPERÍA DEL<br/><span class="text-primary">BOCA CHUECA</span>
+      </h1>
+      <!-- Propuesta de valor principal -->
+      <div class="banner-gratis inline-flex items-center gap-3 px-4 py-3 mt-2">
+        <span class="material-symbols-outlined text-green-400 text-2xl">local_drink</span>
+        <div>
+          <p class="font-label-md text-label-md text-green-400 uppercase tracking-widest">Pide tu jarra</p>
+          <p class="font-body-md text-body-md text-on-surface">Las tapas van incluidas — gratis</p>
+        </div>
+      </div>
+      <div class="flex gap-3 flex-wrap pt-2">
+        <a href="#jarras" class="block-shadow-red bg-secondary-container text-on-surface font-label-md text-label-md py-4 px-8 uppercase tracking-widest inline-block min-h-[44px]">
+          Ver jarras
+        </a>
+        <a href="#reservas" class="border-2 border-primary text-primary font-label-md text-label-md py-4 px-8 uppercase tracking-widest inline-block hover:bg-primary hover:text-on-primary transition-colors min-h-[44px]">
+          Reservar
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONCEPTO ===== -->
+  <section id="concepto" class="px-margin-mobile py-stack-lg border-y-2 border-outline-variant bg-surface-container">
+    <div class="space-y-4 max-w-xl">
+      <span class="text-tertiary font-label-md text-label-md uppercase tracking-widest">El Concepto</span>
+      <h2 class="font-headline-lg-mobile text-headline-lg-mobile italic text-on-surface leading-snug">
+        Tapas españolas con alma chilena — gratis con tu jarra.
+      </h2>
+      <p class="font-body-lg text-body-lg text-on-surface-variant">
+        Así funciona en la tapería española de toda la vida: pides un bebestible y el local te invita las tapas. Nosotros lo trajimos a Santiago con ingredientes de nuestra tierra — mechada, merkén, papas chilotas. Pide tu jarra, nosotros ponemos las tapas. Así de simple.
+      </p>
+      <div class="grid grid-cols-2 gap-4 pt-2">
+        <div class="bg-surface-container-high border-2 border-outline-variant p-4">
+          <p class="font-label-md text-label-md text-tertiary uppercase tracking-widest mb-1">Horario</p>
+          <p class="font-body-md text-body-md text-on-surface-variant">Mar–Dom<br/>18:00–00:00</p>
+        </div>
+        <div class="bg-surface-container-high border-2 border-outline-variant p-4">
+          <p class="font-label-md text-label-md text-tertiary uppercase tracking-widest mb-1">Ubicación</p>
+          <p class="font-body-md text-body-md text-on-surface-variant">Barrio Italia<br/>Santiago</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== JARRAS + TAPAS (propuesta principal) ===== -->
+  <section id="jarras" class="px-margin-mobile py-stack-lg bg-background">
+    <div class="mb-stack-md">
+      <span class="text-green-400 font-label-md text-label-md uppercase tracking-widest">La propuesta</span>
+      <h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface uppercase italic mt-1">JARRAS + TAPAS GRATIS</h2>
+      <p class="font-body-md text-body-md text-on-surface-variant mt-2">Cada jarra incluye tapas de la casa sin costo adicional. Precios de mercado.</p>
+    </div>
+
+    <!-- Card hero: Jarra 1L (full width, llamativa) -->
+    <div class="bg-surface-container-high border-2 border-tertiary block-shadow-gold menu-card overflow-hidden relative mb-gutter">
+      <span class="chip chip-fav absolute top-4 left-4 z-10 text-sm px-3 py-1">La estrella del Boca</span>
+      <div class="relative">
+        <img src="img/jarra-hero.jpg" alt="Jarra 1 litro de cerveza helada" class="card-img-lg"/>
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-5">
+          <div class="flex justify-between items-end">
+            <div>
+              <h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface italic">Jarra 1 Litro</h3>
+              <p class="font-body-md text-body-md text-on-surface-variant">Lager de barril — la más fría del barrio</p>
+            </div>
+            <span class="font-display-lg text-tertiary" style="font-size:36px; font-weight:900;">$6.500</span>
+          </div>
+        </div>
+      </div>
+      <div class="p-4">
+        <div class="banner-gratis p-4 flex items-center gap-3">
+          <span class="material-symbols-outlined text-green-400 text-3xl">restaurant</span>
+          <div>
+            <p class="font-label-md text-label-md text-green-400 uppercase tracking-widest">Incluye 3 tapas de la casa</p>
+            <p class="font-body-md text-body-md text-on-surface-variant">Sin costo adicional — las elige la casa</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter">
+
+      <!-- Jarra 500ml -->
+      <div class="bg-surface-container-high border-2 border-outline-variant block-shadow-black menu-card overflow-hidden">
+        <div class="relative">
+          <img src="img/jarra-hero.jpg" alt="Jarra 500ml" class="card-img"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex flex-col justify-end p-4">
+            <div class="flex justify-between items-end">
+              <h3 class="font-headline-md text-headline-md text-on-surface italic">Jarra 500ml</h3>
+              <span class="text-tertiary font-black" style="font-size:24px;">$3.500</span>
+            </div>
+          </div>
+        </div>
+        <div class="p-4">
+          <div class="banner-gratis p-3 flex items-center gap-2">
+            <span class="material-symbols-outlined text-green-400">restaurant</span>
+            <div>
+              <p class="font-label-md text-[11px] text-green-400 uppercase tracking-widest">Incluye 2 tapas de la casa</p>
+              <p class="font-body-md text-[12px] text-on-surface-variant">Sin costo adicional</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Copa vermú / vino -->
+      <div class="bg-surface-container-high border-2 border-outline-variant block-shadow-black menu-card overflow-hidden">
+        <div class="relative">
+          <img src="img/pan-tomate-merken.jpg" alt="Copa de vermú con tapa" class="card-img" style="object-position: center 30%;"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex flex-col justify-end p-4">
+            <div class="flex justify-between items-end">
+              <h3 class="font-headline-md text-headline-md text-on-surface italic">Copa vermú o vino</h3>
+              <span class="text-tertiary font-black" style="font-size:24px;">$2.500</span>
+            </div>
+          </div>
+        </div>
+        <div class="p-4">
+          <div class="banner-gratis p-3 flex items-center gap-2">
+            <span class="material-symbols-outlined text-green-400">restaurant</span>
+            <div>
+              <p class="font-label-md text-[11px] text-green-400 uppercase tracking-widest">Incluye 1 tapa de la casa</p>
+              <p class="font-body-md text-[12px] text-on-surface-variant">Sin costo adicional</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <p class="font-body-md text-[12px] text-on-surface-variant text-center mt-6 opacity-60">Las tapas incluidas las elige la casa según disponibilidad del día</p>
+  </section>
+
+  <!-- ===== TAPAS DEL DÍA ===== -->
+  <section id="tapas" class="px-margin-mobile py-stack-lg bg-surface-container border-t-2 border-outline-variant">
+    <div class="mb-stack-md">
+      <span class="text-tertiary font-label-md text-label-md uppercase tracking-widest">Rotación diaria</span>
+      <h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface uppercase italic mt-1">TAPAS DE LA CASA</h2>
+      <p class="font-body-md text-body-md text-on-surface-variant mt-2">Estas son las tapas que van incluidas con tu jarra. Si quieres más, las puedes pedir aparte.</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter">
+
+      <!-- Papas rústicas con merkén — el ejemplo que dio Francisco -->
+      <div class="bg-surface-container-high border-2 border-tertiary block-shadow-gold menu-card overflow-hidden relative">
+        <span class="chip chip-fav absolute top-3 left-3 z-10">★ La nueva</span>
+        <div class="relative">
+          <img src="img/papas-rusticas-merken.jpg" alt="Papas rústicas con merkén y orégano" class="card-img"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent flex items-end p-4">
+            <div class="flex justify-between items-end w-full">
+              <div>
+                <h3 class="font-headline-md text-headline-md text-on-surface italic leading-tight">Papas rústicas<br/>merkén y orégano</h3>
+              </div>
+              <div class="text-right shrink-0">
+                <p class="font-label-md text-[11px] precio-tachado text-on-surface-variant">$2.600</p>
+                <span class="chip chip-gratis">Gratis</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="p-3 flex gap-2">
+          <span class="chip chip-veggie">Veggie</span>
+          <span class="chip chip-spicy">Picante</span>
+        </div>
+      </div>
+
+      <!-- Croquetas -->
+      <div class="bg-surface-container-high border-2 border-outline-variant block-shadow-black menu-card overflow-hidden">
+        <div class="relative">
+          <img src="img/croquetas-mechada.jpg" alt="Croquetas de mechada" class="card-img"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent flex items-end p-4">
+            <div class="flex justify-between items-end w-full">
+              <h3 class="font-headline-md text-headline-md text-on-surface italic">Croquetas de mechada</h3>
+              <div class="text-right shrink-0">
+                <p class="font-label-md text-[11px] precio-tachado text-on-surface-variant">$2.900</p>
+                <span class="chip chip-gratis">Gratis</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="font-body-md text-body-md text-on-surface-variant p-4 pt-3">Suaves, cremosas, con carne mechada chilena. 4 unidades.</p>
+      </div>
+
+      <!-- Pan con tomate -->
+      <div class="bg-surface-container-high border-2 border-outline-variant block-shadow-black menu-card overflow-hidden">
+        <div class="relative">
+          <img src="img/pan-tomate-merken.jpg" alt="Pan con tomate al merkén" class="card-img"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent flex items-end p-4">
+            <div class="flex justify-between items-end w-full">
+              <h3 class="font-headline-md text-headline-md text-on-surface italic leading-tight">Pan con tomate<br/>al merkén</h3>
+              <div class="text-right shrink-0">
+                <p class="font-label-md text-[11px] precio-tachado text-on-surface-variant">$1.800</p>
+                <span class="chip chip-gratis">Gratis</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="p-3 pt-2 flex gap-2">
+          <span class="chip chip-veggie">Veggie</span>
+        </div>
+      </div>
+
+      <!-- Pulpo -->
+      <div class="bg-surface-container-high border-2 border-outline-variant block-shadow-black menu-card overflow-hidden">
+        <div class="relative">
+          <img src="img/pulpo-brasa.jpg" alt="Pulpo a la brasa con pebre" class="card-img"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent flex items-end p-4">
+            <div class="flex justify-between items-end w-full">
+              <h3 class="font-headline-md text-headline-md text-on-surface italic leading-tight">Pulpo a la brasa<br/>con pebre</h3>
+              <div class="text-right shrink-0">
+                <p class="font-label-md text-[11px] precio-tachado text-on-surface-variant">$4.900</p>
+                <span class="chip chip-gratis">Gratis</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="font-body-md text-body-md text-on-surface-variant p-4 pt-3">Pulpo parrillero con pebre fresco de la casa.</p>
+      </div>
+
+      <!-- Patatas bravas full width -->
+      <div class="bg-surface-container-high border-2 border-outline-variant block-shadow-black menu-card overflow-hidden sm:col-span-2">
+        <div class="relative">
+          <img src="img/patatas-bravas.jpg" alt="Patatas bravas con ají de color" class="w-full object-cover" style="height:200px;"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-4">
+            <div class="flex justify-between items-end w-full">
+              <div>
+                <h3 class="font-headline-md text-headline-md text-on-surface italic">Patatas bravas con ají de color</h3>
+                <p class="font-body-md text-body-md text-on-surface-variant">Papas crujientes, salsa brava y ají de color chileno.</p>
+              </div>
+              <div class="text-right shrink-0 ml-4">
+                <p class="font-label-md text-[11px] precio-tachado text-on-surface-variant">$2.400</p>
+                <span class="chip chip-gratis">Gratis</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="px-4 pb-3 pt-2">
+          <span class="chip chip-spicy">Picante</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Más tapas para pedir aparte -->
+    <div class="mt-stack-md">
+      <div class="bg-surface-container border-2 border-outline-variant p-4 mb-gutter flex justify-between items-center flex-wrap gap-2">
+        <div>
+          <p class="font-label-md text-label-md text-tertiary uppercase tracking-widest mb-1">¿Quieres más tapas?</p>
+          <p class="font-body-md text-body-md text-on-surface-variant">Pídelas aparte al precio de carta. Lo de gratis es el acompañamiento.</p>
+        </div>
+      </div>
+
+      <!-- Grid tapas adicionales - estilo más rustico/real -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+
+        <div class="bg-surface-container-high border-2 border-outline-variant menu-card overflow-hidden">
+          <img src="img/gambas-ajillo.jpg" alt="Gambas al ajillo" class="w-full object-cover" style="height:140px;"/>
+          <div class="p-3">
+            <div class="flex justify-between items-start gap-1 mb-1">
+              <h3 class="font-body-md text-body-md text-on-surface font-bold leading-tight">Gambas al ajillo</h3>
+              <span class="font-label-md text-tertiary text-xs shrink-0">$3.800</span>
+            </div>
+            <p class="font-body-md text-[12px] text-on-surface-variant">Cazuela de gambas en aceite de ajo y guindilla.</p>
+          </div>
+        </div>
+
+        <div class="bg-surface-container-high border-2 border-outline-variant menu-card overflow-hidden">
+          <img src="img/boquerones-fritos.jpg" alt="Boquerones fritos" class="w-full object-cover" style="height:140px;"/>
+          <div class="p-3">
+            <div class="flex justify-between items-start gap-1 mb-1">
+              <h3 class="font-body-md text-body-md text-on-surface font-bold leading-tight">Boquerones fritos</h3>
+              <span class="font-label-md text-tertiary text-xs shrink-0">$2.900</span>
+            </div>
+            <p class="font-body-md text-[12px] text-on-surface-variant">Fritos enteros, crujientes, con limón. El clasico.</p>
+          </div>
+        </div>
+
+        <div class="bg-surface-container-high border-2 border-outline-variant menu-card overflow-hidden">
+          <img src="img/mejillones-escabeche.jpg" alt="Choritos al escabeche" class="w-full object-cover" style="height:140px;"/>
+          <div class="p-3">
+            <div class="flex justify-between items-start gap-1 mb-1">
+              <h3 class="font-body-md text-body-md text-on-surface font-bold leading-tight">Choritos al escabeche</h3>
+              <span class="font-label-md text-tertiary text-xs shrink-0">$2.500</span>
+            </div>
+            <p class="font-body-md text-[12px] text-on-surface-variant">Mejillones chilenos marinados en escabeche de la casa.</p>
+          </div>
+        </div>
+
+        <div class="bg-surface-container-high border-2 border-outline-variant menu-card overflow-hidden">
+          <img src="img/pimientos-rellenos.jpg" alt="Pimientos del piquillo rellenos" class="w-full object-cover" style="height:140px;"/>
+          <div class="p-3">
+            <div class="flex justify-between items-start gap-1 mb-1">
+              <h3 class="font-body-md text-body-md text-on-surface font-bold leading-tight">Pimientos rellenos</h3>
+              <span class="font-label-md text-tertiary text-xs shrink-0">$2.800</span>
+            </div>
+            <p class="font-body-md text-[12px] text-on-surface-variant">Piquillo relleno de crema de queso y atún.</p>
+          </div>
+        </div>
+
+        <div class="bg-surface-container-high border-2 border-outline-variant menu-card overflow-hidden">
+          <img src="img/morcilla-huevo.jpg" alt="Morcilla con huevo" class="w-full object-cover" style="height:140px;"/>
+          <div class="p-3">
+            <div class="flex justify-between items-start gap-1 mb-1">
+              <h3 class="font-body-md text-body-md text-on-surface font-bold leading-tight">Morcilla con huevo</h3>
+              <span class="font-label-md text-tertiary text-xs shrink-0">$3.200</span>
+            </div>
+            <p class="font-body-md text-[12px] text-on-surface-variant">Morcilla ibérica, huevo de codorniz y cebolla.</p>
+          </div>
+        </div>
+
+        <div class="bg-surface-container-high border-2 border-outline-variant menu-card overflow-hidden">
+          <img src="img/albondigas-salsa.jpg" alt="Albóndigas en salsa" class="w-full object-cover" style="height:140px;"/>
+          <div class="p-3">
+            <div class="flex justify-between items-start gap-1 mb-1">
+              <h3 class="font-body-md text-body-md text-on-surface font-bold leading-tight">Albóndigas en salsa</h3>
+              <span class="font-label-md text-tertiary text-xs shrink-0">$3.500</span>
+            </div>
+            <p class="font-body-md text-[12px] text-on-surface-variant">En cazuela con salsa de tomate especiada. 4 unidades.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MENÚ LEGENDARIO ===== -->
+  <section id="legendario" class="px-margin-mobile py-stack-lg bg-background border-t-4 border-secondary-container">
+
+    <!-- Encabezado épico -->
+    <div class="mb-stack-md">
+      <span class="text-secondary font-label-md text-label-md uppercase tracking-widest">Solo para valientes</span>
+      <h2 class="font-display-lg text-on-surface uppercase italic mt-1 leading-tight" style="font-size:36px;">
+        MENÚ<br/><span class="text-primary">LEGENDARIO</span>
+      </h2>
+      <p class="font-body-lg text-body-lg text-on-surface-variant mt-2 max-w-sm">
+        Platos únicos del Boca Chueca. Los que se recuerdan. Los que se cuentan.
+      </p>
+    </div>
+
+    <!-- Hero legendario: Tabla del Conquistador -->
+    <div class="relative mb-gutter overflow-hidden border-2 border-secondary-container block-shadow-red menu-card">
+      <img src="img/legend-tabla-conquistador.jpg" alt="Tabla del Conquistador" class="w-full object-cover" style="height:320px;"/>
+      <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent flex flex-col justify-end p-5">
+        <span class="chip chip-fav mb-2 inline-block">Obra maestra — Para 4-6 personas</span>
+        <div class="flex justify-between items-end flex-wrap gap-2">
+          <div>
+            <h3 class="font-display-lg text-on-surface italic uppercase leading-tight" style="font-size:28px;">La Tabla del<br/>Conquistador</h3>
+            <p class="font-body-md text-body-md text-on-surface-variant mt-1 max-w-xs">Pulpo entero, chorizo, quesos de zona central, serrano, pimientos asados, olivas y pan de campo. La tabla que define la noche.</p>
+          </div>
+          <span class="text-tertiary font-black" style="font-size:32px;">$28.900</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fila: Pulpo entero + Firma del Boca -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter mb-gutter">
+
+      <div class="relative overflow-hidden border-2 border-outline-variant block-shadow-black menu-card">
+        <img src="img/legend-pulpo-entero.jpg" alt="Pulpo entero a la brasa" class="w-full object-cover" style="height:260px;"/>
+        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent flex flex-col justify-end p-4">
+          <span class="chip chip-spicy mb-2 inline-block">El rey de la parrilla</span>
+          <div class="flex justify-between items-end">
+            <div>
+              <h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface italic">Pulpo Entero<br/>a la Brasa</h3>
+              <p class="font-body-md text-[13px] text-on-surface-variant">Para 2 personas. Con pebre, papas doradas y alioli.</p>
+            </div>
+            <span class="text-tertiary font-black text-2xl shrink-0">$19.900</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="relative overflow-hidden border-2 border-tertiary block-shadow-gold menu-card">
+        <img src="img/legend-boca-chueca-signature.jpg" alt="El Boca Chueca Signature" class="w-full object-cover" style="height:260px;"/>
+        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent flex flex-col justify-end p-4">
+          <span class="chip chip-fav mb-2 inline-block">Plato firma exclusivo</span>
+          <div class="flex justify-between items-end">
+            <div>
+              <h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface italic">El Boca Chueca</h3>
+              <p class="font-body-md text-[13px] text-on-surface-variant">Mechada lenta, croqueta encima, pebre fresco. El plato firma.</p>
+            </div>
+            <span class="text-tertiary font-black text-2xl shrink-0">$11.900</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Foto parrilla noche — ambiental full -->
+    <div class="relative overflow-hidden border-2 border-outline-variant menu-card mb-gutter">
+      <img src="img/legend-parrilla-noche.jpg" alt="La parrilla del Boca Chueca de noche" class="w-full object-cover" style="height:240px;"/>
+      <div class="absolute inset-0 bg-gradient-to-r from-black/90 via-black/50 to-transparent flex flex-col justify-center p-6">
+        <p class="font-label-md text-label-md text-tertiary uppercase tracking-widest mb-2">Cada noche</p>
+        <h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface italic">Todo sale<br/>de la brasa.</h3>
+        <p class="font-body-md text-body-md text-on-surface-variant mt-2 max-w-xs">Sin freidoras, sin microondas. Carbón y tiempo. Así es el Boca.</p>
+      </div>
+    </div>
+
+    <!-- Foto jarra + tapas — el concepto visual -->
+    <div class="relative overflow-hidden border-2 border-secondary-container block-shadow-red menu-card">
+      <img src="img/legend-jarra-tapas.jpg" alt="Jarra con tapas incluidas" class="w-full object-cover" style="height:280px;"/>
+      <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/30 to-transparent flex flex-col justify-end p-5">
+        <div class="banner-gratis p-4 inline-flex items-center gap-3 self-start">
+          <span class="material-symbols-outlined text-green-400 text-2xl">local_drink</span>
+          <div>
+            <p class="font-label-md text-label-md text-green-400 uppercase tracking-widest">La promesa del Boca</p>
+            <p class="font-body-md text-body-md text-on-surface">Pide tu jarra. Las tapas van por nuestra cuenta.</p>
+          </div>
+        </div>
+        <a href="#jarras" class="mt-4 block-shadow-red bg-secondary-container text-on-surface font-label-md text-label-md py-4 px-8 uppercase tracking-widest inline-block self-start min-h-[44px]">
+          Ver jarras y precios
+        </a>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ===== TABLAS PARA PICAR ===== -->
+  <section id="tablas" class="px-margin-mobile py-stack-lg bg-background border-t-2 border-outline-variant">
+    <div class="mb-stack-md">
+      <span class="text-tertiary font-label-md text-label-md uppercase tracking-widest">Para compartir</span>
+      <h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface uppercase italic mt-1">TABLAS PARA PICAR</h2>
+      <p class="font-body-md text-body-md text-on-surface-variant mt-2">Ideales para la mesa completa. Van aparte de las tapas incluidas.</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter">
+
+      <div class="bg-surface-container-high border-2 border-outline-variant block-shadow-black menu-card overflow-hidden">
+        <img src="img/tabla-quesos-cecinas.jpg" alt="Tabla de quesos y cecinas" class="card-img"/>
+        <div class="p-4 space-y-2">
+          <div class="flex justify-between items-start gap-2">
+            <h3 class="font-headline-md text-headline-md text-on-surface">Tabla de quesos y cecinas</h3>
+            <span class="font-label-md text-tertiary shrink-0">$8.900</span>
+          </div>
+          <p class="font-body-md text-body-md text-on-surface-variant">Quesos de Pichilemu, longaniza, jamón serrano, olivas y crackers. Para 2-3 personas.</p>
+        </div>
+      </div>
+
+      <div class="bg-surface-container-high border-2 border-tertiary block-shadow-gold menu-card overflow-hidden relative">
+        <span class="chip chip-fav absolute top-3 right-3 z-10">★ Recomendada</span>
+        <img src="img/tabla-mariscos.jpg" alt="Tabla de mariscos" class="card-img"/>
+        <div class="p-4 space-y-2">
+          <div class="flex justify-between items-start gap-2">
+            <h3 class="font-headline-md text-headline-md text-on-surface">Tabla del mar</h3>
+            <span class="font-label-md text-tertiary shrink-0">$12.900</span>
+          </div>
+          <p class="font-body-md text-body-md text-on-surface-variant">Camarones, choritos, ostiones, limón y alioli de la casa. Para 2-3 personas.</p>
+        </div>
+      </div>
+
+      <div class="bg-surface-container-high border-2 border-outline-variant block-shadow-black menu-card overflow-hidden">
+        <img src="img/tabla-vegetariana.jpg" alt="Tabla vegetariana" class="card-img"/>
+        <div class="p-4 space-y-2">
+          <div class="flex justify-between items-start gap-2">
+            <h3 class="font-headline-md text-headline-md text-on-surface">Tabla de la huerta</h3>
+            <span class="font-label-md text-tertiary shrink-0">$7.900</span>
+          </div>
+          <p class="font-body-md text-body-md text-on-surface-variant mb-2">Verduras asadas, hummus, quesos frescos y pan de campo. Para 2 personas.</p>
+          <span class="chip chip-veggie">100% Veggie</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== PLATOS ===== -->
+  <section id="platos" class="px-margin-mobile py-stack-lg bg-surface-container border-t-2 border-outline-variant">
+    <div class="mb-stack-md">
+      <span class="text-tertiary font-label-md text-label-md uppercase tracking-widest">Si el hambre es grande</span>
+      <h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface uppercase italic mt-1">PLATOS</h2>
+      <p class="font-body-md text-body-md text-on-surface-variant mt-2">Cuando las tapas no alcanzan — platos de fondo con identidad.</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter">
+
+      <div class="bg-surface-container-high border-2 border-outline-variant block-shadow-black menu-card overflow-hidden">
+        <div class="relative">
+          <img src="img/tortilla-papas-chilota.jpg" alt="Tortilla de papas chilota" class="card-img"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-4">
+            <div class="flex justify-between items-end w-full">
+              <h3 class="font-headline-md text-headline-md text-on-surface italic leading-tight">Tortilla de<br/>papas chilota</h3>
+              <span class="text-tertiary font-black text-xl shrink-0">$5.900</span>
+            </div>
+          </div>
+        </div>
+        <div class="p-4 pt-3 space-y-2">
+          <p class="font-body-md text-body-md text-on-surface-variant">Papas nativas de Chiloé, cebolla caramelizada y huevo de campo.</p>
+          <span class="chip chip-veggie">Veggie</span>
+        </div>
+      </div>
+
+      <div class="bg-surface-container-high border-2 border-outline-variant block-shadow-black menu-card overflow-hidden">
+        <div class="relative">
+          <img src="img/chorizo-sidra.jpg" alt="Chorizo español a la sidra" class="card-img"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-4">
+            <div class="flex justify-between items-end w-full">
+              <h3 class="font-headline-md text-headline-md text-on-surface italic leading-tight">Chorizo español<br/>a la sidra</h3>
+              <span class="text-tertiary font-black text-xl shrink-0">$6.900</span>
+            </div>
+          </div>
+        </div>
+        <p class="font-body-md text-body-md text-on-surface-variant p-4 pt-3">Chorizo ibérico en sidra de manzana. Con pan de campo.</p>
+      </div>
+
+      <div class="bg-surface-container-high border-2 border-outline-variant block-shadow-black menu-card overflow-hidden">
+        <div class="relative">
+          <img src="img/humita-frita.jpg" alt="Humita frita con alioli" class="card-img"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-4">
+            <div class="flex justify-between items-end w-full">
+              <h3 class="font-headline-md text-headline-md text-on-surface italic leading-tight">Humita frita<br/>con alioli</h3>
+              <span class="text-tertiary font-black text-xl shrink-0">$5.500</span>
+            </div>
+          </div>
+        </div>
+        <div class="p-4 pt-3 space-y-2">
+          <p class="font-body-md text-body-md text-on-surface-variant">Humita de temporada dorada al sartén, alioli de ajo asado.</p>
+          <span class="chip chip-veggie">Veggie</span>
+        </div>
+      </div>
+
+      <div class="bg-surface-container-high border-2 border-tertiary block-shadow-gold menu-card overflow-hidden relative">
+        <span class="chip chip-fav absolute top-3 right-3 z-10">El plato del Boca</span>
+        <div class="relative">
+          <img src="img/pulpo-brasa.jpg" alt="Pulpo a la brasa plato completo" class="card-img"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-4">
+            <div class="flex justify-between items-end w-full">
+              <h3 class="font-headline-md text-headline-md text-on-surface italic leading-tight">Pulpo a la brasa<br/>— plato completo</h3>
+              <span class="text-tertiary font-black text-xl shrink-0">$9.900</span>
+            </div>
+          </div>
+        </div>
+        <p class="font-body-md text-body-md text-on-surface-variant p-4 pt-3">Porción grande con pebre, papas doradas y alioli de la casa.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== PARA TOMAR ===== -->
+  <section id="tomar" class="bg-surface-container-highest py-stack-lg px-margin-mobile border-t-2 border-outline-variant">
+    <h2 class="font-headline-lg-mobile text-headline-lg-mobile text-tertiary uppercase italic mb-stack-md text-center">PARA TOMAR</h2>
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+      <div class="flex flex-col items-center p-5 bg-background border-2 border-outline-variant active:scale-95 transition-transform gap-2">
+        <span class="material-symbols-outlined text-primary text-4xl">sports_bar</span>
+        <span class="font-label-md text-label-md text-on-surface">CERVEZA</span>
+        <span class="font-body-md text-[12px] text-on-surface-variant text-center">Barril · Artesanal · Botella</span>
+      </div>
+      <div class="flex flex-col items-center p-5 bg-background border-2 border-outline-variant active:scale-95 transition-transform gap-2">
+        <span class="material-symbols-outlined text-primary text-4xl">wine_bar</span>
+        <span class="font-label-md text-label-md text-on-surface">VINOS</span>
+        <span class="font-body-md text-[12px] text-on-surface-variant text-center">Valle Central · Importados</span>
+      </div>
+      <div class="flex flex-col items-center p-5 bg-background border-2 border-outline-variant active:scale-95 transition-transform gap-2">
+        <span class="material-symbols-outlined text-primary text-4xl">liquor</span>
+        <span class="font-label-md text-label-md text-on-surface">VERMÚ</span>
+        <span class="font-body-md text-[12px] text-on-surface-variant text-center">Rojo · Blanco · Con aceitunas</span>
+      </div>
+      <div class="flex flex-col items-center p-5 bg-background border-2 border-outline-variant active:scale-95 transition-transform gap-2">
+        <span class="material-symbols-outlined text-primary text-4xl">local_bar</span>
+        <span class="font-label-md text-label-md text-on-surface">PISCO</span>
+        <span class="font-body-md text-[12px] text-on-surface-variant text-center">Sour · Highball · Puro</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== RESERVAS ===== -->
+  <section id="reservas" class="px-margin-mobile py-stack-lg bg-surface-container-low border-t-4 border-tertiary">
+    <h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface uppercase italic mb-2">RESERVAS</h2>
+    <p class="font-body-md text-body-md text-on-surface-variant mb-stack-md">Asegura tu mesa. Respondemos en menos de 1 hora.</p>
+
+    <form id="form-reserva" onsubmit="enviarReserva(event)" class="space-y-gutter max-w-lg">
+      <div>
+        <label class="block font-label-md text-label-md text-on-surface mb-2">NOMBRE</label>
+        <input required type="text" placeholder="¿Con quién agendamos?" class="w-full bg-background border-2 border-outline-variant text-on-surface p-4 focus:border-tertiary outline-none transition-colors placeholder:opacity-40"/>
+      </div>
+      <div>
+        <label class="block font-label-md text-label-md text-on-surface mb-2">TELÉFONO / WHATSAPP</label>
+        <input required type="tel" placeholder="+56 9 xxxx xxxx" class="w-full bg-background border-2 border-outline-variant text-on-surface p-4 focus:border-tertiary outline-none transition-colors placeholder:opacity-40"/>
+      </div>
+      <div class="grid grid-cols-2 gap-gutter">
+        <div>
+          <label class="block font-label-md text-label-md text-on-surface mb-2">FECHA</label>
+          <input required type="date" class="w-full bg-background border-2 border-outline-variant text-on-surface p-4 focus:border-tertiary outline-none transition-colors"/>
+        </div>
+        <div>
+          <label class="block font-label-md text-label-md text-on-surface mb-2">HORA</label>
+          <select required class="w-full bg-background border-2 border-outline-variant text-on-surface p-4 focus:border-tertiary outline-none transition-colors">
+            <option value="">— Hora —</option>
+            <option>18:00</option><option>18:30</option><option>19:00</option>
+            <option>19:30</option><option>20:00</option><option>20:30</option>
+            <option>21:00</option><option>21:30</option><option>22:00</option>
+          </select>
+        </div>
+      </div>
+      <div>
+        <label class="block font-label-md text-label-md text-on-surface mb-2">PERSONAS</label>
+        <select required class="w-full bg-background border-2 border-outline-variant text-on-surface p-4 focus:border-tertiary outline-none transition-colors">
+          <option value="">— Cuántos son —</option>
+          <option>1</option><option>2</option><option>3</option>
+          <option>4</option><option>5</option><option>6</option>
+          <option>7 o más — te llamamos</option>
+        </select>
+      </div>
+      <div>
+        <label class="block font-label-md text-label-md text-on-surface mb-2">COMENTARIOS <span class="font-normal normal-case text-on-surface-variant">(opcional)</span></label>
+        <textarea rows="2" placeholder="Alergias, ocasión especial, mesa exterior..." class="w-full bg-background border-2 border-outline-variant text-on-surface p-4 focus:border-tertiary outline-none transition-colors placeholder:opacity-40 resize-none"></textarea>
+      </div>
+      <div class="pt-4 space-y-4">
+        <button type="submit" class="w-full block-shadow-red bg-secondary-container text-on-surface font-label-md text-label-md py-5 uppercase tracking-widest font-black min-h-[44px]">
+          RESERVAR AHORA
+        </button>
+        <a href="https://wa.me/56912345678?text=Hola%20Boca%20Chueca%2C%20quiero%20reservar%20una%20mesa" target="_blank" class="btn-wa w-full flex items-center justify-center gap-2 font-label-md text-label-md py-5 uppercase tracking-widest min-h-[44px]">
+          <span class="material-symbols-outlined text-base">chat</span>
+          HABLANOS POR WHATSAPP
+        </a>
+      </div>
+    </form>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="w-full py-stack-lg px-margin-mobile flex flex-col items-center gap-4 mb-20 border-t-4 border-secondary-container bg-surface-container-lowest">
+    <h2 class="font-headline-md text-primary uppercase italic font-black text-center">LA TAPERÍA DEL<br/>BOCA CHUECA</h2>
+    <p class="font-body-md text-label-md text-on-surface-variant text-center">Barrio Italia, Santiago · Mar–Dom 18:00–00:00</p>
+    <div class="flex gap-gutter flex-wrap justify-center">
+      <a href="https://instagram.com/labocachueca" target="_blank" class="text-on-surface-variant font-label-md hover:text-primary underline decoration-2 transition-all">Instagram</a>
+      <a href="https://wa.me/56912345678" target="_blank" class="text-on-surface-variant font-label-md hover:text-primary underline decoration-2 transition-all">WhatsApp</a>
+      <a href="#jarras" class="text-on-surface-variant font-label-md hover:text-primary underline decoration-2 transition-all">Jarras + Tapas</a>
+    </div>
+    <p class="font-label-md text-on-surface-variant opacity-40 text-xs">© 2026 La Tapería del Boca Chueca · Santiago, Chile</p>
+  </footer>
+</main>
+
+<!-- ===== BOTTOM NAV ===== -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-20 px-2 bg-background border-t-2 border-outline">
+  <a href="#top" class="flex flex-col items-center justify-center text-tertiary active:translate-y-1 transition-transform min-w-[44px]">
+    <span class="material-symbols-outlined">home</span>
+    <span class="font-label-md text-[10px] uppercase tracking-widest mt-1">INICIO</span>
+  </a>
+  <a href="#jarras" class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary active:translate-y-1 transition-transform min-w-[44px]">
+    <span class="material-symbols-outlined">sports_bar</span>
+    <span class="font-label-md text-[10px] uppercase tracking-widest mt-1">JARRAS</span>
+  </a>
+  <a href="#tablas" class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary active:translate-y-1 transition-transform min-w-[44px]">
+    <span class="material-symbols-outlined">restaurant_menu</span>
+    <span class="font-label-md text-[10px] uppercase tracking-widest mt-1">TABLAS</span>
+  </a>
+  <a href="#reservas" class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary active:translate-y-1 transition-transform min-w-[44px]">
+    <span class="material-symbols-outlined">event_available</span>
+    <span class="font-label-md text-[10px] uppercase tracking-widest mt-1">RESERVAR</span>
+  </a>
+</nav>
+
+<script>
+  function toggleMenu() {
+    document.getElementById('drawer').classList.toggle('hidden');
+    document.body.classList.toggle('overflow-hidden');
+  }
+  function enviarReserva(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('button[type=submit]');
+    btn.textContent = 'SOLICITUD ENVIADA OK';
+    btn.disabled = true;
+    btn.classList.add('opacity-60');
+    setTimeout(() => {
+      btn.textContent = 'RESERVAR AHORA';
+      btn.disabled = false;
+      btn.classList.remove('opacity-60');
+      e.target.reset();
+    }, 3000);
+  }
+</script>
+</body>
+</html>
